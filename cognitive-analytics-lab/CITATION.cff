@@ -1,0 +1,7 @@
+cff-version: 1.2.0
+message: "If you use this teaching package, cite it as a software teaching resource and cite the underlying reference-data sources separately."
+title: "Cognitive Analytics Lab: Preprocessing, PCA and LDA"
+version: 1.0.0
+date-released: 2026-12-02
+type: software
+license: MIT

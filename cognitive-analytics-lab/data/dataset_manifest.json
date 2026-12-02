@@ -1,0 +1,28 @@
+{
+  "dataset_name": "Synthetic Cognitive Analytics Teaching Dataset",
+  "seed": 20261202,
+  "rows": 10000,
+  "nationalities": 50,
+  "rows_per_nationality_before_duplicate_injection": 200,
+  "numeric_features": [
+    "iq_score",
+    "verbal_reasoning",
+    "quantitative_reasoning",
+    "visuospatial_reasoning",
+    "working_memory",
+    "processing_speed",
+    "attention_control",
+    "executive_function",
+    "inductive_reasoning",
+    "cognitive_flexibility"
+  ],
+  "target": "demo_class",
+  "target_classes": [
+    "Group A",
+    "Group B"
+  ],
+  "missingness_design": "Approximately 0.8% of feature cells, MCAR-style random injection",
+  "outlier_design": "Approximately 0.15% of values per feature column",
+  "duplicate_design": "20 exact duplicate records injected",
+  "all_individual_records_synthetic": true
+}

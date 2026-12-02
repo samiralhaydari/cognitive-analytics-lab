@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An interactive teaching laboratory for data preprocessing, PCA and LDA using a reproducible synthetic dataset.">
+  <meta name="theme-color" content="#14213d">
+  <title>Cognitive Analytics Lab | Preprocessing, PCA & LDA</title>
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js" defer></script>
+  <script src="js/math.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#start" aria-label="Cognitive Analytics Lab home">
+      <span class="brand-mark">CA</span>
+      <span><strong>Cognitive Analytics Lab</strong><small>Preprocessing · PCA · LDA</small></span>
+    </a>
+    <div class="topbar-right">
+      <span class="status-dot"></span><span class="topbar-status">Browser-based · No server required</span>
+      <a class="github-link" href="https://github.com/" target="_blank" rel="noreferrer">GitHub Pages ready ↗</a>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="sidebar-label">LEARNING PATH</div>
+      <nav class="side-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-section="start"><span class="nav-number">00</span><span><b>Start here</b><small>Learning map</small></span></button>
+        <button class="nav-item" data-section="dataset"><span class="nav-number">01</span><span><b>Explore data</b><small>Rows, variables & quality</small></span></button>
+        <button class="nav-item" data-section="preprocess"><span class="nav-number">02</span><span><b>Preprocessing</b><small>Clean, transform & scale</small></span></button>
+        <div class="nav-divider"></div>
+        <button class="nav-item fork-pca" data-section="pca"><span class="nav-number">03A</span><span><b>PCA pathway</b><small>Unsupervised analysis</small></span></button>
+        <button class="nav-item fork-lda" data-section="lda"><span class="nav-number">03B</span><span><b>LDA pathway</b><small>Supervised analysis</small></span></button>
+        <div class="nav-divider"></div>
+        <button class="nav-item" data-section="glossary"><span class="nav-number">04</span><span><b>Glossary & notes</b><small>Key concepts</small></span></button>
+      </nav>
+      <div class="sidebar-foot">
+        <div class="mini-chip">TEACHING MODE</div>
+        <p>Use the synthetic data first. Later, upload a de-identified thesis dataset and repeat the same workflow.</p>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <div class="mobile-section-select">
+        <label for="mobile-nav">Go to section</label>
+        <select id="mobile-nav">
+          <option value="start">Start here</option>
+          <option value="dataset">Explore data</option>
+          <option value="preprocess">Preprocessing</option>
+          <option value="pca">PCA pathway</option>
+          <option value="lda">LDA pathway</option>
+          <option value="glossary">Glossary & notes</option>
+        </select>
+      </div>
+
+      <section id="section-start" class="page-section active">
+        <div class="eyebrow">FROM RAW DATA TO DIMENSION REDUCTION</div>
+        <div class="hero-grid">
+          <div>
+            <h1>Learn the workflow.<br><em>See every decision.</em></h1>
+            <p class="hero-copy">A hands-on laboratory for understanding what happens before PCA and LDA, why each preprocessing step matters, and how to interpret the results.</p>
+            <div class="hero-actions">
+              <button class="btn btn-primary" data-go="dataset">Explore the dataset <span>→</span></button>
+              <a class="btn btn-quiet" href="data/synthetic_cognitive_dataset.csv" download>Download raw CSV ↓</a>
+            </div>
+            <div class="hero-meta"><span><i class="tiny-dot"></i> 10,000 synthetic records</span><span>50 nationality categories</span><span>10 numerical features</span></div>
+          </div>
+          <div class="hero-visual" aria-label="Analysis pathway diagram">
+            <div class="visual-node source-node"><span class="node-icon">▦</span><div><b>Raw dataset</b><small>Inspect & understand</small></div><span class="node-count">10k</span></div>
+            <div class="visual-line"></div>
+            <div class="visual-node prep-node"><span class="node-icon">⚙</span><div><b>Preprocessing</b><small>Missing · outliers · scaling</small></div></div>
+            <div class="visual-forks"><div class="fork-line"></div><div class="fork-cards"><div class="fork-card pca-card"><b>PCA</b><small>Find directions of maximum variance</small><span>UNSUPERVISED</span></div><div class="fork-card lda-card"><b>LDA</b><small>Find directions that separate classes</small><span>SUPERVISED</span></div></div></div>
+          </div>
+        </div>
+
+        <div class="notice notice-blue"><strong>Important dataset note</strong><span>All 10,000 individual records, domain scores and demonstration labels are simulated. Nationality-level reference means are taken from the specified 2019 Lynn–Becker table solely to parameterise this teaching dataset. They are not individual test results or clinical measurements.</span></div>
+
+        <div class="section-heading"><div><div class="eyebrow">HOW TO TEACH IT</div><h2>One dataset, two different questions</h2></div></div>
+        <div class="path-cards">
+          <article class="path-card"><div class="path-top"><span class="path-letter">01</span><span class="tag tag-neutral">Shared foundation</span></div><h3>Understand & prepare the data</h3><p>Identify variable types, missing values, duplicate records and unusual values. Decide how to encode and scale the variables before analysis.</p><ul><li>Data types and descriptive statistics</li><li>Missing-value strategies</li><li>Outlier handling and scaling</li></ul><button class="text-button" data-go="preprocess">Open preprocessing →</button></article>
+          <article class="path-card path-card-pca"><div class="path-top"><span class="path-letter">A</span><span class="tag tag-blue">PCA</span></div><h3>Can many variables be summarised?</h3><p>PCA does not need a class label. It creates new components that retain as much variation in the selected features as possible.</p><ul><li>Eigenvalues and eigenvectors</li><li>Explained variance and scree plot</li><li>Loadings and component scores</li></ul><button class="text-button" data-go="pca">Open PCA pathway →</button></article>
+          <article class="path-card path-card-lda"><div class="path-top"><span class="path-letter">B</span><span class="tag tag-purple">LDA</span></div><h3>Can variables separate known groups?</h3><p>LDA requires a categorical outcome. It finds combinations of features that maximise separation between the predefined groups.</p><ul><li>Within-class and between-class variation</li><li>Discriminant functions</li><li>Test-set classification performance</li></ul><button class="text-button" data-go="lda">Open LDA pathway →</button></article>
+        </div>
+
+        <div class="two-column-note">
+          <div class="info-panel"><h3>Suggested teaching sequence</h3><ol class="teaching-list"><li><b>Start with the raw file.</b> Ask what each row and column represents.</li><li><b>Show the data-quality problems.</b> Do not clean anything before the learner sees them.</li><li><b>Change one preprocessing option at a time.</b> Compare the before-and-after results.</li><li><b>Run PCA.</b> Interpret the components and variance retained.</li><li><b>Run LDA.</b> Explain why a target variable and train/test split are needed.</li></ol></div>
+          <div class="info-panel info-panel-dark"><div class="eyebrow">THESIS TRANSFER</div><h3>How this connects to her clinical thesis</h3><p>After the demonstration, replace the synthetic CSV with a de-identified study dataset. Choose the actual clinical outcome as the LDA target only if it is part of the research question and the study design supports classification.</p><p class="small-muted">The app is a teaching aid, not a substitute for the thesis protocol, statistical review or clinical validation.</p></div>
+        </div>
+      </section>
+
+      <section id="section-dataset" class="page-section">
+        <div class="page-title-row"><div><div class="eyebrow">STEP 01 · DATA UNDERSTANDING</div><h1>Explore the dataset</h1><p class="page-intro">Before analysing anything, understand the observations, variables, scales and quality issues.</p></div><span class="tag tag-neutral">Raw data view</span></div>
+        <div class="upload-panel"><div class="upload-icon">↑</div><div class="upload-text"><b>Use another dataset</b><span>Upload a CSV to replace the demonstration data. Use de-identified data only.</span></div><label class="btn btn-outline upload-button" for="csv-upload">Choose CSV</label><input id="csv-upload" type="file" accept=".csv,text/csv" hidden><span id="upload-name" class="upload-name">Default synthetic dataset loaded</span></div>
+        <div id="dataset-stats" class="stat-grid"></div>
+        <div class="content-card"><div class="card-heading"><div><h2>Data preview</h2><p>First 15 rows of the raw dataset</p></div><button id="download-raw" class="btn btn-small btn-outline">Download raw data ↓</button></div><div class="table-wrap"><table id="data-preview" class="data-table"></table></div></div>
+        <div class="content-card"><div class="card-heading"><div><h2>Variable dictionary</h2><p>Variable type, missingness and observed range</p></div></div><div class="table-wrap"><table id="schema-table" class="data-table"></table></div></div>
+        <div class="content-card"><div class="card-heading"><div><h2>Nationality reference table</h2><p>Reference means used by the generator, not measured values in the synthetic records</p></div><a class="text-button" href="data/national_iq_reference_2019.csv" download>Download reference CSV ↓</a></div><div class="table-wrap table-tall"><table id="reference-table" class="data-table"></table></div></div>
+      </section>
+
+      <section id="section-preprocess" class="page-section">
+        <div class="page-title-row"><div><div class="eyebrow">STEP 02 · SHARED FOUNDATION</div><h1>Preprocessing studio</h1><p class="page-intro">Preprocessing decisions change the data that PCA and LDA receive. Adjust one option at a time and compare the result.</p></div><span class="tag tag-neutral">Shared by both pathways</span></div>
+        <div class="process-grid">
+          <div class="content-card control-card">
+            <div class="card-heading"><div><h2>Choose preprocessing methods</h2><p>Apply these options to the numeric analysis features.</p></div></div>
+            <div class="control-group"><label for="missing-strategy">1. Missing values</label><select id="missing-strategy"><option value="median" selected>Replace with median</option><option value="mean">Replace with mean</option><option value="drop">Delete rows with missing selected values</option><option value="none">Do not impute (incomplete rows excluded from analysis)</option></select><small>Mean is sensitive to extreme values; median is more resistant.</small></div>
+            <div class="control-group"><label class="check-label"><input type="checkbox" id="remove-duplicates" checked> 2. Remove exact duplicate rows</label><small>Duplicate records can over-represent repeated observations.</small></div>
+            <div class="control-group"><label for="outlier-strategy">3. Outlier treatment</label><select id="outlier-strategy"><option value="none">Keep as they are</option><option value="winsor-iqr" selected>Cap using IQR fences (1.5 × IQR)</option><option value="winsor-z">Cap at mean ± 3 SD</option><option value="remove-iqr">Remove rows outside IQR fences</option></select><small>Detection is not the same as proving an observation is an error.</small></div>
+            <div class="control-group"><label for="scaling-method">4. Feature scaling</label><select id="scaling-method"><option value="standard" selected>Standardisation (Z-score)</option><option value="minmax">Min-max scaling (0 to 1)</option><option value="robust">Robust scaling (median and IQR)</option><option value="none">No scaling</option></select><small>Scaling matters when variables use different units or ranges.</small></div>
+            <button id="apply-preprocessing" class="btn btn-primary btn-wide">Apply preprocessing ↗</button>
+            <button id="download-processed" class="btn btn-outline btn-wide" disabled>Download processed CSV ↓</button>
+          </div>
+          <div class="content-card"><div class="card-heading"><div><h2>What changes?</h2><p>Summary after applying the selected options</p></div><span id="preprocess-status" class="tag tag-neutral">Not yet applied</span></div><div id="preprocess-summary" class="preprocess-summary"><div class="empty-state">Select your methods and click <b>Apply preprocessing</b> to see the changes.</div></div><div id="preprocess-chart" class="chart chart-medium"></div></div>
+        </div>
+        <div class="content-card"><div class="card-heading"><div><h2>Preprocessing concepts</h2><p>Know what each operation does before selecting it.</p></div></div><div class="concept-grid"><div class="concept-card"><b>Missing-value imputation</b><p>Fills blank cells with a chosen estimate so rows can remain in the analysis.</p><span>Question: Is the missingness random?</span></div><div class="concept-card"><b>Duplicate removal</b><p>Removes repeated records when they are accidental copies, not legitimate repeated measurements.</p><span>Question: Is each row a unique participant?</span></div><div class="concept-card"><b>Outlier handling</b><p>Flags or limits extreme values. Investigate their source before deciding to remove them.</p><span>Question: Error, valid extreme or different population?</span></div><div class="concept-card"><b>Scaling</b><p>Changes feature scales so a variable with a larger numerical range does not dominate distance or variance calculations.</p><span>Question: Are units and ranges comparable?</span></div></div></div>
+        <div class="content-card"><div class="card-heading"><div><h2>Categorical encoding</h2><p>See how a categorical variable becomes numerical indicator columns.</p></div><span class="tag tag-neutral">One-hot encoding</span></div><div class="encoding-controls"><label for="encoding-column">Categorical variable</label><select id="encoding-column"></select><button id="preview-encoding" class="btn btn-outline btn-small">Preview one-hot encoding</button></div><p class="field-help">One category is used as the reference level; the remaining categories become 0/1 columns. This avoids representing nominal categories as if they had a natural numerical order.</p><div class="table-wrap"><table id="encoding-preview" class="data-table"></table></div></div>
+        <div class="notice notice-amber"><strong>Important for LDA evaluation</strong><span>This studio gives a whole-dataset preprocessing demonstration. The LDA evaluation below separately fits imputation, outlier thresholds and scaling on the training set only, then applies those learned settings to the test set to reduce data leakage.</span></div>
+      </section>
+
+      <section id="section-pca" class="page-section">
+        <div class="page-title-row"><div><div class="eyebrow">STEP 03A · UNSUPERVISED PATHWAY</div><h1>Principal Component Analysis</h1><p class="page-intro">PCA creates new variables (principal components) that capture as much total variation as possible. It does not require a dependent variable.</p></div><span class="tag tag-blue">PCA</span></div>
+        <div class="definition-strip"><div class="definition-icon">P</div><div><b>Core idea</b><span>Instead of analysing many correlated variables separately, PCA rotates the feature space into a smaller set of uncorrelated components.</span></div><div class="definition-pill">No class label required</div></div>
+        <div class="analysis-layout">
+          <div class="content-card analysis-controls"><div class="card-heading"><div><h2>Analysis settings</h2><p>Select numeric variables to include.</p></div></div><div class="feature-toolbar"><button class="text-button" data-select-all="pca-feature-list">Select all</button><button class="text-button" data-select-none="pca-feature-list">Clear</button></div><div id="pca-feature-list" class="feature-list"></div><div class="control-group"><label for="pca-colour">Colour scores by</label><select id="pca-colour"><option value="demo_class">Demonstration class</option><option value="nationality">Nationality</option></select><small>Colour is for interpretation only; the label is not used to calculate PCA.</small></div><button id="run-pca" class="btn btn-blue btn-wide">Run PCA ↗</button><button id="download-pca" class="btn btn-outline btn-wide" disabled>Download PCA scores ↓</button></div>
+          <div class="analysis-results"><div id="pca-summary" class="result-banner"><b>Ready to run PCA</b><span>Choose at least two numeric features, then select Run PCA.</span></div><div class="result-grid"><div class="content-card"><div class="card-heading"><div><h2>Explained variance</h2><p>Variance captured by each component</p></div></div><div id="pca-variance-chart" class="chart chart-medium"></div></div><div class="content-card"><div class="card-heading"><div><h2>Component scores</h2><p>Each point represents one observation</p></div></div><div id="pca-score-chart" class="chart chart-medium"></div></div></div><div class="content-card"><div class="card-heading"><div><h2>Component loadings</h2><p>How strongly each original variable contributes to PC1 and PC2</p></div></div><div class="table-wrap"><table id="pca-loadings" class="data-table"></table></div></div></div>
+        </div>
+        <div class="concept-grid concept-grid-three"><div class="concept-card"><b>Eigenvalue</b><p>Amount of variance represented by a principal component.</p></div><div class="concept-card"><b>Explained variance ratio</b><p>Proportion of total variance captured by a component.</p></div><div class="concept-card"><b>Loading</b><p>Contribution or relationship of an original feature to a component direction.</p></div></div>
+      </section>
+
+      <section id="section-lda" class="page-section">
+        <div class="page-title-row"><div><div class="eyebrow">STEP 03B · SUPERVISED PATHWAY</div><h1>Linear Discriminant Analysis</h1><p class="page-intro">LDA uses a known categorical outcome to find combinations of features that separate predefined groups.</p></div><span class="tag tag-purple">LDA</span></div>
+        <div class="definition-strip definition-strip-purple"><div class="definition-icon">L</div><div><b>Core idea</b><span>LDA seeks high between-class separation relative to within-class variation. A categorical target is essential.</span></div><div class="definition-pill">Target label required</div></div>
+        <div class="analysis-layout">
+          <div class="content-card analysis-controls"><div class="card-heading"><div><h2>Classification settings</h2><p>Choose the outcome and predictor features.</p></div></div><div class="control-group"><label for="lda-target">Target / class variable</label><select id="lda-target"></select><small>For a thesis, this should be the study's actual categorical outcome (e.g. case/control), if appropriate.</small></div><div class="control-group"><label for="lda-test-size">Test-set proportion</label><select id="lda-test-size"><option value="0.2" selected>20% test / 80% train</option><option value="0.25">25% test / 75% train</option><option value="0.3">30% test / 70% train</option></select></div><div class="control-group"><label for="lda-ridge">Covariance regularisation</label><div class="range-row"><input id="lda-ridge" type="range" min="0.0001" max="0.1" step="0.0001" value="0.01"><output id="lda-ridge-value">0.0100</output></div><small>Small regularisation helps when predictors are highly correlated.</small></div><div class="feature-toolbar"><b>Predictor features</b><span><button class="text-button" data-select-all="lda-feature-list">All</button><button class="text-button" data-select-none="lda-feature-list">Clear</button></span></div><div id="lda-feature-list" class="feature-list"></div><label class="check-label check-label-box"><input type="checkbox" id="lda-include-nationality"> Include nationality as one-hot predictors</label><small class="field-help">Optional. Do not include a variable that directly reveals the target.</small><button id="run-lda" class="btn btn-purple btn-wide">Train & evaluate LDA ↗</button><button id="download-lda" class="btn btn-outline btn-wide" disabled>Download test predictions ↓</button></div>
+          <div class="analysis-results"><div id="lda-summary" class="result-banner"><b>Ready to run LDA</b><span>Choose a categorical target and at least one numeric predictor.</span></div><div id="lda-metrics" class="metric-grid"></div><div class="result-grid"><div class="content-card"><div class="card-heading"><div><h2>Discriminant projection</h2><p>Test observations projected onto LD axes</p></div></div><div id="lda-score-chart" class="chart chart-medium"></div></div><div class="content-card"><div class="card-heading"><div><h2>Confusion matrix</h2><p>Actual class compared with predicted class</p></div></div><div class="table-wrap"><table id="lda-confusion" class="data-table"></table></div></div></div><div class="content-card"><div class="card-heading"><div><h2>Classification report</h2><p>Precision, recall and F1-score by class</p></div></div><div class="table-wrap"><table id="lda-report" class="data-table"></table></div></div></div>
+        </div>
+        <div class="notice notice-amber"><strong>Do not confuse PCA and LDA</strong><span>PCA is unsupervised and maximises total variance. LDA is supervised and uses group labels to maximise class separation. A good PCA plot does not automatically mean good classification, and LDA accuracy must be assessed on unseen data.</span></div>
+      </section>
+
+      <section id="section-glossary" class="page-section">
+        <div class="page-title-row"><div><div class="eyebrow">REFERENCE</div><h1>Glossary & teaching notes</h1><p class="page-intro">Short explanations that can be used while teaching the workflow.</p></div><span class="tag tag-neutral">Quick reference</span></div>
+        <div class="glossary-grid">
+          <article><h3>Observation</h3><p>One row in the dataset. In a participant-level study, one row usually represents one participant or one defined measurement unit.</p></article>
+          <article><h3>Variable / feature</h3><p>A column describing an attribute measured or recorded for each observation. Predictor features are the inputs used in an analysis.</p></article>
+          <article><h3>Target / outcome</h3><p>The variable the supervised model is trying to explain or classify. LDA requires a categorical target.</p></article>
+          <article><h3>Standardisation</h3><p>Transforms a feature so it has mean 0 and standard deviation 1. This is often useful before PCA when features have different scales.</p></article>
+          <article><h3>Principal component</h3><p>A new linear combination of the original features. PC1 captures the largest possible variance; PC2 captures the largest remaining variance while being orthogonal to PC1.</p></article>
+          <article><h3>Discriminant function</h3><p>A linear combination of features designed to separate the predefined groups. With C classes, at most C−1 discriminant dimensions are available.</p></article>
+          <article><h3>Training set</h3><p>The subset used to estimate model parameters. Preprocessing parameters used by the model should also be learned from this subset.</p></article>
+          <article><h3>Test set</h3><p>Held-out observations used to evaluate how well a fitted model performs on data it did not train on.</p></article>
+          <article><h3>Data leakage</h3><p>Information from the test set or target inadvertently enters model training, producing an overly optimistic evaluation.</p></article>
+          <article><h3>Confusion matrix</h3><p>A table comparing actual and predicted classes. It shows which classes are correctly classified and where errors occur.</p></article>
+          <article><h3>Precision</h3><p>Among observations predicted as a particular class, the proportion that truly belong to that class.</p></article>
+          <article><h3>Recall / sensitivity</h3><p>Among observations that truly belong to a class, the proportion correctly identified by the model.</p></article>
+        </div>
+        <div class="content-card"><div class="card-heading"><div><h2>Clinical thesis checklist</h2><p>Before applying these methods to the real study.</p></div></div><ul class="checklist"><li>Confirm the research question and whether PCA, LDA or both are justified.</li><li>Identify the unit of analysis and the correct outcome variable.</li><li>Check whether observations are independent and whether repeated measures exist.</li><li>Review missing-data patterns and outliers before deciding how to handle them.</li><li>Standardise predictors when appropriate; report the method used.</li><li>For LDA, check class sizes, distributional assumptions and covariance structure.</li><li>Use a suitable validation strategy and report class-wise metrics, not accuracy alone.</li><li>Keep all patient data de-identified and follow the study's ethics approval and data-management rules.</li></ul></div>
+        <div class="content-card"><div class="card-heading"><div><h2>Reference and provenance</h2><p>Reference data and methodology notes.</p></div></div><p><b>Reference table:</b> Lynn, R. and Becker, D. (2019), <i>The Intelligence of Nations</i>, with the NIQ v1.3.3 table as reproduced in the source link below. The values in this teaching package use the NIQ column described as QNW+SAS+GEO.</p><p><a href="https://akarlin.com/iq-2019/" target="_blank" rel="noreferrer">2019 NIQ table and column description ↗</a> · <a href="https://viewoniq.org/national-iq-dataset/" target="_blank" rel="noreferrer">View on IQ dataset release history ↗</a> · <a href="https://doi.org/10.1007/s40806-022-00351-y" target="_blank" rel="noreferrer">Warne (2023), review of national mean IQ estimates ↗</a></p><p class="small-muted">The national estimates are controversial and have documented sampling, representativeness and comparability limitations. They are included here only because this is the requested simulation premise; they must not be treated as validated measures of any individual or used for clinical inference.</p></div>
+      </section>
+
+      <footer class="app-footer"><span>COGNITIVE ANALYTICS LAB · TEACHING BUILD</span><span>Static site · GitHub Pages · Synthetic data</span></footer>
+    </main>
+  </div>
+</body>
+</html>
